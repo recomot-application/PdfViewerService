@@ -1,0 +1,18 @@
+Copyright (c) 2026 recomot. All rights reserved.
+
+This repository and all contents (including, without limitation, source code, documentation, and other materials)
+(the "Materials") are owned by recomot ("Owner").
+
+Permission is granted to view the Materials on GitHub only.
+
+Except for the limited permission above, you may not, without prior written permission from the Owner:
+- copy or reproduce the Materials (including downloading, cloning, or otherwise storing them),
+- modify, adapt, translate, or create derivative works,
+- distribute, publish, transmit, or make the Materials available to any third party, or
+- use the Materials for any commercial purpose.
+
+THE MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED.
+IN NO EVENT SHALL THE OWNER BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY ARISING FROM
+THE MATERIALS OR THE USE OR OTHER DEALINGS IN THE MATERIALS.
+
+This permission may be revoked or changed by the Owner at any time.

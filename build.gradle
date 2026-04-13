@@ -1,0 +1,92 @@
+apply plugin: 'com.android.application'
+
+def VERSION_CODE_ARM   = 1008
+def VERSION_CODE_MIPS  = 2008
+def VERSION_CODE_X86   = 3008
+
+def VERSION_NAME = "1.0.7"
+
+
+android {
+    namespace'jp.co.recomot.android.pdfrenderingservice'
+    compileSdkVersion buildConfig.compileSdk
+    buildToolsVersion versions.build_tool
+
+    defaultConfig {
+        applicationId "jp.co.recomot.android.pdfrenderingservice"
+        minSdkVersion buildConfig.minSdk
+        targetSdkVersion buildConfig.targetSdk
+        versionName VERSION_NAME
+    }
+
+    lintOptions {
+        abortOnError false
+    }
+
+    buildTypes {
+        debug {
+            debuggable true
+            zipAlignEnabled true
+        }
+        release {
+            minifyEnabled true
+
+            debuggable false
+            zipAlignEnabled true
+        }
+    }
+
+    flavorDimensions += "default"
+
+    productFlavors {
+    	multi {
+            versionCode VERSION_CODE_ARM
+            dimension "default"
+        }
+        arm {
+            versionCode VERSION_CODE_ARM
+            dimension "default"
+        }
+        x86 {
+            versionCode VERSION_CODE_X86
+            dimension "default"
+        }
+        mips {
+            versionCode VERSION_CODE_MIPS
+            dimension "default"
+        }
+    }
+    bundle {
+        abi {
+            enableSplit = true
+        }
+    }
+    buildFeatures {
+        aidl = true
+    }
+}
+
+// separate directory used when making apks to reduce apk size per target device
+def copyBinary(sourceArch, targetDir) {
+
+    println "copying etc/MuPDF/libs/" + sourceArch + "/libmupdf.so to src/" + targetDir
+
+    copy {
+        from "etc/MuPDF/libs/" + sourceArch + "/libmupdf.so"
+        into "src/" + targetDir
+    }
+}
+
+task createDirs {
+    doLast {
+        file("src/mips/jniLibs/mips/").mkdirs()
+        file("src/x86/jniLibs/x86/").mkdirs()
+    }
+}
+
+
+dependencies {
+    implementation files('mupdf-android-fitz-release.aar')
+    //compile "com.android.support:support-v4:26.0.0"
+}
+
